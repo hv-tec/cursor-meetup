@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      { "command": ".cursor/hooks/audit.sh" },
+      {
+        "command": ".cursor/hooks/block-command.sh",
+        "matcher": "BLOCK_TEST"
+      }
+    ],
+    "afterFileEdit": [{ "command": ".cursor/hooks/audit.sh" }],
+    "stop": [
+      { "command": "bun run .cursor/hooks/check-tasks.ts", "loop_limit": 10 }
+    ]
+  }
+}
